@@ -19,6 +19,9 @@ Este repo no copia el código de estas skills: el marketplace apunta a sus repos
 | watch | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | MIT | Plugin del marketplace |
 | video (MCP Video Analyzer) | [guimatheus92/mcp-video-analyzer](https://github.com/guimatheus92/mcp-video-analyzer) | MIT | Plugin del marketplace |
 | add-sfx y woven-sfx-mcp (Woven SFX) | [woven-video/skills](https://github.com/woven-video/skills), [woven-video/woven-sfx](https://github.com/woven-video/woven-sfx) | MIT (código), CC0 1.0 (sonidos) | Plugin del marketplace (solo `skills/add-sfx`, con su MCP por npx) |
+| earshot | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | MIT (sonidos generados: tuyos) | Plugin del marketplace + `uv tool install` de su herramienta |
+| real-sfx | [Clipwing/skills](https://github.com/Clipwing/skills) | Scripts MIT; uisfx: código MIT, sonidos CC0 | `/videomaker:preparar` copia `skills/real-sfx` a `~/.claude/skills` |
+| Openverse (API) | [openverse.org](https://openverse.org) | Cada imagen o audio trae su licencia; por defecto solo CC0 y dominio público | Skill propia `openverse` del plugin (script sin dependencias) |
 | gflow (opcional) | [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli) | MIT (no cubre Flow ni lo que genera Veo: aplican los términos de Google) | Plugin del marketplace (solo `plugins/gflow`) + `uv tool install gflow-cli` |
 | MCP de Apify | [@apify/actors-mcp-server](https://www.npmjs.com/package/@apify/actors-mcp-server) | Ver el paquete | `/videomaker:preparar --carpeta` lo registra en la carpeta makervideo |
 

@@ -79,7 +79,12 @@ Luego:
 - Google Flow directo (plugin gflow, extra opcional): si está instalado y activo, puedes generar en su cuenta de Flow clips con Veo 3.1 u Omni (texto a video, imagen a video, extender un clip) e imágenes con Nano Banana sin que tenga que copiar y pegar. Antes de cada video generado di el modelo, la duración y el formato, y pide su aprobación: los videos gastan créditos de Flow de su cuenta (las imágenes no). Para personajes, sube primero su ficha como referencia (o como Character de Flow) para que salga idéntico. Guarda lo generado en `img/` o `render/clips/` del proyecto y móntalo por capas en hyperframes. Si gflow no está, entrega el prompt para pegar en Flow a mano.
 - Logos, íconos e ilustraciones vectoriales nuevas con svg-animations; para animar un SVG que ya existe (tu logo, un ícono) usa svg-animation.
 - Extras opcionales (solo si están instalados y la persona usuaria los aprueba en el guion plano a plano): `anatomy` para una figura isométrica que explica cómo funciona algo por dentro (una máquina, un proceso, una automatización), y `3dviz-pro-max` cuando una escena necesita un objeto 3D protagonista. Antes, revisa si `hyperframes-registry` ya trae un bloque 3D que sirva. Ambos se montan dentro de hyperframes como clip que sigue el tiempo del video (o renderizados a video), nunca con movimiento que dependa del reloj o del mouse.
-- Efectos de sonido (SFX): con el MCP de Woven SFX (skill `add-sfx`, sonidos CC0 de uso libre) busca con `sfx_search` palabras concretas ("whoosh rápido" -> `fast whoosh`, `pop`, `glitch`, `camera shutter`, `click`), baja el elegido con `sfx_pull` y cópialo a `audio/sfx/` del proyecto. Cada efecto va pegado a un movimiento de la coreografía (una entrada, un empujón, una transformación, un corte), nunca de relleno; pocos y bien colocados. No inventes ids de sonido.
+- Efectos de sonido (SFX), en este orden:
+  1. `real-sfx` (Clipwing) cuando ya hay un render o una composición de hyperframes: encuentra los momentos, coloca sonidos grabados reales en el cuadro exacto, mantiene voz y música y entrega un MP4 nuevo más la pista de SFX aparte. Es la mejor opción para el sonido final.
+  2. `earshot` cuando hace falta un sonido concreto que se pide con palabras ("tres pasos sobre grava", "clic suave de interfaz"): lo genera nuevo a partir de grabaciones de dominio público y además escucha y describe cualquier audio (sirve para revisar la mezcla, ya que Claude no oye).
+  3. Woven SFX y Openverse como bancos de sonidos sueltos (abajo).
+- Efectos de sonido de banco: con el MCP de Woven SFX (skill `add-sfx`, sonidos CC0 de uso libre) busca con `sfx_search` palabras concretas ("whoosh rápido" -> `fast whoosh`, `pop`, `glitch`, `camera shutter`, `click`), baja el elegido con `sfx_pull` y cópialo a `audio/sfx/` del proyecto. Cada efecto va pegado a un movimiento de la coreografía (una entrada, un empujón, una transformación, un corte), nunca de relleno; pocos y bien colocados. No inventes ids de sonido.
+- Imágenes y audios reales de licencia abierta: `openverse` (texturas, fotos de archivo, ambientes, foley). Por defecto solo CC0 y dominio público; lo que exige crédito queda anotado en `creditos.md` y se avisa.
 - Música, cortes y mezcla: `media-use` (hyperframes) para buscar música, cortar y mezclar la voz, la música y los SFX. La voz sigue la regla de 2.2b (provisional generada, final en bloques de texto para ElevenLabs).
 - Guarda todo en una carpeta del proyecto (img/, svg/, audio/) y lista qué falta.
 
@@ -183,6 +188,9 @@ Antes de entregar, pasa `review-animations`, revisa cuadros clave con `hyperfram
 | hyperframes-registry | Buscar un bloque hecho (transición, título, kinetic type, cámara, 3D) antes de construirlo a mano | Unos 450 bloques probados para adaptar en vez de improvisar |
 | reverse-any-video | Estudiar el montaje de un reel de referencia cuadro por cuadro | Solo análisis: nunca reconstruir ni publicar el video ajeno |
 | add-sfx (Woven SFX, MCP) | Buscar y bajar efectos de sonido CC0 (whoosh, pop, glitch, clic, impacto) | Cada movimiento con su sonido exacto, sin bancos genéricos ni licencias dudosas |
+| real-sfx (Clipwing) | Diseño de sonido final sobre el render: sonidos grabados reales en el cuadro exacto, voz y música intactas, MP4 nuevo + pista de SFX | Suena como editado por una persona con una buena biblioteca, no sintetizado |
+| earshot (MCP) | Crear un efecto pedido con palabras y escuchar o medir un audio | Sonidos nuevos a medida y una "oreja" para revisar la mezcla |
+| openverse | Texturas, fotos de archivo y audios reales con licencia abierta, con crédito anotado | Material real en vez de imágenes con aspecto de IA |
 | media-use | Música, cortes y mezcla de voz, música y SFX | Sonido desde la primera versión, sin buscar a ciegas |
 | gflow (Google Flow, extra opcional) | Generar clips con Veo 3.1 u Omni e imágenes con Nano Banana en la cuenta de Flow, con aprobación por cada video | Clips originales hechos a medida del guion, sin copiar y pegar prompts |
 | gsap-core / gsap-timeline / gsap-plugins / gsap-utils | Implementar el movimiento dentro de hyperframes (GSAP es su motor) | Las 5 instrucciones con la herramienta exacta: SplitText, MorphSVG, MotionPath, Flip, líneas de tiempo |
@@ -200,7 +208,7 @@ Antes de entregar, pasa `review-animations`, revisa cuadros clave con `hyperfram
 
 ## Notas del equipo
 
-- Este plugin trae creador-de-videos, catalogo-esteticas y el envoltorio de claude-banana. hyperframes, gsap-skills y 3dviz-pro-max llegan como plugins del mismo marketplace, igual que watch, video (video-analyzer), woven-sfx y gflow (Google Flow), que `/videomaker:preparar` instala (gflow solo con `--flow`). Las demás skills (Emil, huashu-design, svg, motion-design, last30days, claude-video-vision, anatomy) y el repo de claude-banana (`~/.claude/plugins/claude-banana`) los instala `/videomaker:preparar` en `~/.claude/skills`.
+- Este plugin trae creador-de-videos, catalogo-esteticas y el envoltorio de claude-banana. hyperframes, gsap-skills y 3dviz-pro-max llegan como plugins del mismo marketplace, igual que watch, video (video-analyzer), woven-sfx, earshot y gflow (Google Flow), que `/videomaker:preparar` instala (gflow solo con `--flow`). real-sfx se copia a `~/.claude/skills/real-sfx` para que guarde ahí su configuración de bibliotecas. openverse viene dentro de este plugin. Las demás skills (Emil, huashu-design, svg, motion-design, last30days, claude-video-vision, anatomy) y el repo de claude-banana (`~/.claude/plugins/claude-banana`) los instala `/videomaker:preparar` en `~/.claude/skills`.
 - Generar imágenes con claude-banana requiere facturación activa en Google AI Studio; sin eso, entrega el prompt para pegar en la gema de Gemini.
 - hyperframes llega como plugin (`hyperframes@videomaker`), no clonando el repo. Su telemetría queda apagada con `npx hyperframes telemetry disable`. Los extras opcionales se instalan con `/videomaker:preparar --con-extras` (anatomy) y `/plugin install 3dviz-pro-max@videomaker`.
 - No se usan Remotion ni otros motores de video: hyperframes es el único motor, para que no haya dudas sobre con qué construir. Si llega código de Remotion, se convierte con `remotion-to-hyperframes` (se instala aparte con `npx hyperframes skills update remotion-to-hyperframes`).
@@ -209,6 +217,17 @@ Antes de entregar, pasa `review-animations`, revisa cuadros clave con `hyperfram
 - Claves: GEMINI_API_KEY y APIFY_TOKEN viven en variables de entorno. Nunca las pidas ni las pegues en el chat.
 - Gemas de Gemini de la persona usuaria: una generadora de imágenes (Nano Banana Pro) y una generadora de personajes. Son suyas; si aún no las tiene, ver `LO-QUE-PONES-TU.md` del repo del plugin (github.com/JoseD100801/videomaker).
 - Proyectos nuevos: copia `proyectos/_plantilla` con el nombre del video y guarda ahí todo (img/, svg/, audio/, personajes/, referencias/, render/).
+
+## Recetas de video
+
+Fórmulas probadas en reels virales, en `recetas/`. En la fase 2, después de elegir la estética, ofrece la receta que encaje con el guion (o ninguna) y, si la elige, léela entera y síguela paso a paso dentro de las reglas de calidad:
+
+| Receta | Cuándo | Herramientas |
+| --- | --- | --- |
+| [01 Subtítulos con rebote](recetas/01-subtitulos-rebote.md) | Reels con voz o narración. Es el estilo de subtítulos por defecto en reels de redes, salvo que la estética pida otro | hyperframes + GSAP, tiempos por palabra de la voz, pop de woven-sfx / earshot / real-sfx |
+| [02 Motion pop-up con Flow](recetas/02-motion-popup-flow.md) | Mostrar un lugar, producto o proceso con objetos | Google Flow (gflow) o la gema para fondo, piso y objetos por separado; hyperframes en pasos de película vieja; sonido de papel |
+
+Cuando aparezca una receta nueva (un reel que la persona usuaria comparta con "así se hace"), agrégala como `recetas/NN-nombre.md` con el mismo formato: qué es, cuándo, los pasos, cómo encaja con las 5 instrucciones, sonido y revisión.
 
 ## Catálogo de videoestéticas
 
