@@ -1,25 +1,29 @@
 #!/usr/bin/env bash
 # Prepara el equipo para el plugin videomaker (Mac, Linux y Windows con Git Bash).
 # Instala lo que no llega como plugin y, si se pide, la carpeta de trabajo.
-# Uso: bash preparar.sh [--carpeta RUTA] [--migrar] [--sin-mcp]
+# Uso: bash preparar.sh [--carpeta RUTA] [--migrar] [--sin-mcp] [--flow] [--sin-plugins]
 #   --carpeta RUTA  crea o completa la carpeta de trabajo (por defecto ~/Desktop/makervideo,
 #                   o ~/Escritorio/makervideo si no hay Desktop)
 #   --migrar        mueve a <carpeta>/respaldo/<fecha>/ las copias viejas de skills que ahora
 #                   trae el plugin (para que no haya duplicados) y cambia el CLAUDE.md largo
 #                   de la carpeta por uno corto que apunta al plugin
 #   --sin-mcp       no registra el MCP de Apify
+#   --flow          instala también gflow (conexión directa con Google Flow; viene apagado)
+#   --sin-plugins   no instala los plugins de video y sonido (watch, video, woven-sfx)
 # No borra nada: lo que ya existe se deja como está (salvo lo que --migrar mueve a respaldo).
 
 set -u
 PLUGIN="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS="$HOME/.claude/skills"
 BANANA="$HOME/.claude/plugins/claude-banana"
-CARPETA=""; HACER_CARPETA=0; MIGRAR=0; CON_MCP=1
+CARPETA=""; HACER_CARPETA=0; MIGRAR=0; CON_MCP=1; CON_FLOW=0; CON_PLUGINS=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --carpeta) HACER_CARPETA=1; if [ $# -gt 1 ] && [ "${2#--}" = "$2" ]; then CARPETA="$2"; shift; fi; shift ;;
     --migrar) MIGRAR=1; HACER_CARPETA=1; shift ;;
     --sin-mcp) CON_MCP=0; shift ;;
+    --flow) CON_FLOW=1; shift ;;
+    --sin-plugins) CON_PLUGINS=0; shift ;;
     *) echo "Opción desconocida: $1"; exit 1 ;;
   esac
 done
@@ -43,7 +47,7 @@ for c in uv ffmpeg yt-dlp; do
     case "$c" in
       uv)     salto "Falta uv (lo usan last30days y claude-banana)" ;;
       ffmpeg) salto "Falta ffmpeg (lo usan claude-video-vision y el render de hyperframes)" ;;
-      yt-dlp) salto "Falta yt-dlp (opcional, para links de YouTube)" ;;
+      yt-dlp) salto "Falta yt-dlp (lo usan watch y video-analyzer para links de YouTube, Instagram y TikTok)" ;;
     esac
   fi
 done
@@ -88,6 +92,7 @@ titulo "5. Configuración"
 VV="$HOME/.claude-video-vision/config.json"
 if [ -e "$VV" ]; then salto "claude-video-vision ya configurado"
 else mkdir -p "$(dirname "$VV")" && printf '{\n  "backend": "gemini-api"\n}\n' > "$VV" && ok "claude-video-vision usa GEMINI_API_KEY"; fi
+if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then :; else salto "Falta Python 3.10+ (lo usa watch para ver videos)"; fi
 if (cd "$HOME" && npx -y hyperframes@latest telemetry disable >>"$LOG" 2>&1); then ok "telemetría de hyperframes apagada"; else salto "no pude apagar la telemetría de hyperframes (no es grave)"; fi
 
 if [ $HACER_CARPETA -eq 1 ]; then
@@ -120,6 +125,27 @@ if [ $HACER_CARPETA -eq 1 ]; then
     elif (cd "$CARPETA" && claude mcp add apify --scope local -- npx -y @apify/actors-mcp-server >/dev/null 2>&1); then ok "MCP de apify registrado (usa APIFY_TOKEN)"
     else falla "No pude registrar el MCP de apify"; fi
   fi
+fi
+
+titulo "7. Plugins de video y sonido (marketplace videomaker)"
+instalar_plugin() { # nombre
+  if ! command -v claude >/dev/null 2>&1; then salto "sin el comando claude: instala $1 con '/plugin install $1@videomaker'"; return; fi
+  if claude plugin list 2>/dev/null | grep -q "$1@videomaker"; then salto "$1 ya instalado"
+  elif claude plugin install "$1@videomaker" >>"$LOG" 2>&1; then ok "$1@videomaker"
+  else falla "No pude instalar $1@videomaker (prueba '/plugin marketplace update videomaker' y vuelve a correr esto)"; fi
+}
+if [ $CON_PLUGINS -eq 1 ]; then
+  instalar_plugin watch       # /watch: cuadros y transcripción de un video
+  instalar_plugin video       # /video: MCP Video Analyzer (OCR, cuadros, metadatos)
+  instalar_plugin woven-sfx   # efectos de sonido CC0 (skill add-sfx + MCP)
+else salto "plugins de video y sonido omitidos (--sin-plugins)"; fi
+if [ $CON_FLOW -eq 1 ]; then
+  if command -v gflow >/dev/null 2>&1; then salto "gflow-cli ya instalado"
+  elif command -v uv >/dev/null 2>&1 && uv tool install gflow-cli >>"$LOG" 2>&1; then ok "gflow-cli instalado (uv tool install gflow-cli)"
+  else falla "No pude instalar gflow-cli: instala uv y corre 'uv tool install gflow-cli'"; fi
+  instalar_plugin gflow
+  echo "  >> Para terminar Google Flow, en tu terminal: 'gflow auth login --browser chrome' (una vez),"
+  echo "     y luego '/plugin enable gflow@videomaker' aceptando que los videos gastan créditos de Flow."
 fi
 
 titulo "Claves"

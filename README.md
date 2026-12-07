@@ -21,12 +21,22 @@ Eso instala el plugin y, como dependencias, hyperframes y gsap-skills. Después,
 
 Instala las skills que no vienen como plugin (animación de Emil Kowalski, huashu-design, svg-animations, svg-animation, motion-design, last30days, claude-video-vision), clona claude-banana con su arreglo y crea la carpeta de trabajo `~/Desktop/makervideo` (o `~/Escritorio/makervideo`). Para otra carpeta: `/videomaker:preparar --carpeta ~/videos/makervideo`.
 
+`/videomaker:preparar` también instala del mismo marketplace los plugins de video y sonido: `watch` (ver videos con `/watch`), `video` (MCP Video Analyzer, `/video`) y `woven-sfx` (efectos de sonido CC0). Para saltarlos: `--sin-plugins`.
+
 Extras opcionales, solo si los vas a usar:
 
 ```
 /plugin install 3dviz-pro-max@videomaker   # objetos 3D (three.js)
 /plugin install anatomy@videomaker         # figuras isométricas que explican cómo funciona algo
 ```
+
+Conexión directa con Google Flow (Veo 3.1, Omni, Nano Banana) usando tu propia cuenta:
+
+```
+/videomaker:preparar --flow                # instala gflow-cli y el plugin gflow (apagado)
+```
+
+Luego, en tu terminal, `gflow auth login --browser chrome` una vez, y en Claude Code `/plugin enable gflow@videomaker`. Viene apagado porque cada video de Veo gasta créditos de tu cuenta de Flow; Claude pide tu aprobación antes de cada uno.
 
 Después cierra y vuelve a abrir Claude Code, entra a tu carpeta makervideo y pide un video.
 
@@ -57,6 +67,10 @@ Este repo trae `.claude/settings.json`, que registra el marketplace y activa el 
 | `creador-de-videos` (skill) | Las reglas del sistema: fases, gancho, estética, las 5 instrucciones de animación, procedimiento por partes, transiciones, voz, subtítulos y revisión final. Incluye las fichas del Catálogo de videoestéticas en `referencias-video/` |
 | `catalogo-esteticas` (skill) | 108 estéticas en 12 familias, una ficha por estética. El catálogo visual está en línea |
 | `claude-banana` (skill) | Envoltorio para generar prompts e imágenes con Nano Banana usando [Hainrixz/claude-banana](https://github.com/Hainrixz/claude-banana) |
+| `watch` (plugin) | `/watch`: cuadros con tiempo y transcripción de un video o link, para estudiar referencias |
+| `video` (plugin, MCP Video Analyzer) | `/video`: transcripción, cuadros clave, texto en pantalla (OCR) y metadatos de YouTube, Instagram, TikTok o archivos |
+| `woven-sfx` (plugin) | Efectos de sonido CC0 (whoosh, pop, glitch, clic) con la skill `add-sfx` y su MCP |
+| `gflow` (plugin opcional) | Conexión directa con Google Flow: clips con Veo 3.1 u Omni e imágenes con Nano Banana en tu cuenta |
 | `/videomaker:preparar` | Instala o repara lo que vive fuera del plugin |
 | `/videomaker:nuevo-proyecto` | Crea la carpeta de un video desde la plantilla y arranca la fase 1 |
 

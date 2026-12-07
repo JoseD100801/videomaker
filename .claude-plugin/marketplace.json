@@ -76,6 +76,65 @@
       "skills": [
         "./"
       ]
+    },
+    {
+      "name": "watch",
+      "displayName": "Watch (ver videos)",
+      "source": {
+        "source": "github",
+        "repo": "bradautomates/claude-video"
+      },
+      "description": "Ver un video (link o archivo) con /watch: cuadros con tiempo y transcripción (subtítulos del video, WhisperX o Gemini). Para estudiar referencias en la fase 1.",
+      "license": "MIT",
+      "homepage": "https://github.com/bradautomates/claude-video"
+    },
+    {
+      "name": "video",
+      "displayName": "MCP Video Analyzer",
+      "source": {
+        "source": "github",
+        "repo": "guimatheus92/mcp-video-analyzer"
+      },
+      "description": "Comando /video y MCP que convierte un video de YouTube, Instagram, TikTok, Loom, X o un archivo en transcripción, cuadros clave, texto en pantalla (OCR) y metadatos.",
+      "license": "MIT",
+      "homepage": "https://github.com/guimatheus92/mcp-video-analyzer"
+    },
+    {
+      "name": "woven-sfx",
+      "displayName": "Woven SFX (efectos de sonido)",
+      "source": {
+        "source": "git-subdir",
+        "url": "woven-video/skills",
+        "path": "skills/add-sfx"
+      },
+      "description": "Efectos de sonido CC0 para los videos: skill add-sfx y MCP woven-sfx-mcp (sfx_search, sfx_pull, sfx_list_installed). Whooshes, pops, glitches, clics, impactos.",
+      "license": "MIT (código), CC0 (sonidos)",
+      "homepage": "https://www.woven.video/sfx",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "mcpServers": {
+        "woven-sfx": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "woven-sfx-mcp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gflow",
+      "displayName": "Google Flow (extra opcional)",
+      "source": {
+        "source": "git-subdir",
+        "url": "ffroliva/gflow-cli",
+        "path": "plugins/gflow"
+      },
+      "description": "Extra opcional: conexión directa con Google Flow (Veo 3.1, Omni, Nano Banana, Imagen) usando tu propia cuenta. Necesita 'uv tool install gflow-cli' y 'gflow auth login'. Viene apagado porque los videos gastan créditos de Flow.",
+      "license": "MIT",
+      "homepage": "https://github.com/ffroliva/gflow-cli"
     }
   ]
 }
