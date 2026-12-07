@@ -39,7 +39,17 @@ Genera la ficha de cada personaje (cabeza en varios ángulos y cuerpo completo d
 
 Cuando Claude te pida las fichas y aún no existan, te dará el prompt de cada personaje listo para esta gema.
 
-## 5. Opcional
+## 5. Google Flow (opcional)
+
+Para que Claude genere clips con Veo y imágenes directo en tu cuenta de Flow, sin copiar y pegar:
+
+1. Corre `/videomaker:preparar --flow` (instala gflow-cli y el plugin gflow, apagado).
+2. En tu terminal, una sola vez: `gflow auth login --browser chrome` e inicia sesión con tu cuenta de Google que tiene Flow. No hay clave que guardar: usa tu sesión.
+3. En Claude Code: `/plugin enable gflow@videomaker` y acepta el aviso de créditos. Cada video de Veo gasta créditos de tu plan de Flow; Claude te pide aprobación antes de generar cada uno. Las imágenes no gastan créditos.
+
+`watch` funciona sin clave con los subtítulos del video; si un video no los trae, puede usar tu `GEMINI_API_KEY` o un modelo local. Los efectos de sonido (woven-sfx) y video-analyzer no necesitan clave.
+
+## 6. Opcional
 
 - **Catálogo de estéticas en línea:** el catálogo visual es un link. Quien te pasó el plugin tiene que compartírtelo (en el catálogo: Compartir, cualquiera con el link). Las 108 estéticas en texto y sus fichas ya vienen en la skill catalogo-esteticas.
 - **Herramientas de video con IA** (Higgsfield, Veo, Kling): si las usas, ten tu cuenta lista; Claude te da el prompt y eligen juntos la herramienta.

@@ -22,7 +22,7 @@ Preguntas:
 
 Escenario A, hay idea o referencia:
 - Con idea: pide el prompt de estructura de la idea.
-- Con video de referencia (archivo o link): míralo con claude-video-vision para entender qué busca.
+- Con video de referencia (archivo o link): míralo con claude-video-vision para entender qué busca. Si quieres la transcripción con tiempos y cuadros clave para citar momentos exactos ("en el 0:04 entra el título"), usa `/watch` (plugin watch). Para texto en pantalla (OCR), metadatos o un análisis rápido de un link de Instagram, TikTok o YouTube, usa el MCP de video-analyzer (`/video`). Los tres solo analizan: nunca se reconstruye ni se publica el video ajeno.
 
 Escenario B, no hay idea ni referencia:
 - Pregunta la temática e investígala con last30days.
@@ -75,10 +75,12 @@ Luego:
 - Dirección visual con huashu-design, partiendo de la estética elegida: muestra 3 direcciones distintas dentro de esa estética para que elija antes de producir. Sigue su protocolo de marca (assets reales primero) y su lista anti-"AI slop".
 - Imágenes originales: cuando haga falta una imagen o un clip para el video, entrégale siempre el prompt listo para copiar en su gema generadora de imágenes de Gemini (con Nano Banana Pro); la imagen se genera ahí. Estructúralo con `prompt-master` (si está instalada) y llénalo con la fórmula de 7 ingredientes de claude-banana; el texto final va en lenguaje natural para Gemini / Nano Banana (no en XML). Si hay cuota, puedes generarla tú con claude-banana.
 - Fondos y elementos para la animación: cada uno con una función en la coreografía (algo que entra, empuja, se transforma o guía la cámara), diseñados a partir del análisis de las referencias, nunca copiándolas. Pide los fondos separados de los elementos, y los elementos sobre fondo limpio o transparente, para poder animarlos por capas en hyperframes. Entrégale los prompts para su gema de Gemini (Nano Banana Pro).
-- Videos generados con IA: si le pides generar un clip, dale el prompt completo (escena, cámara, movimiento, duración, estética, formato) y deciden juntos con qué herramienta hacerlo: Higgsfield, Veo, Kling u otra. No elijas la herramienta por la persona usuaria.
+- Videos generados con IA: si le pides generar un clip, dale el prompt completo (escena, cámara, movimiento, duración, estética, formato) y deciden juntos con qué herramienta hacerlo: Google Flow (Veo), Higgsfield, Kling u otra. No elijas la herramienta por la persona usuaria.
+- Google Flow directo (plugin gflow, extra opcional): si está instalado y activo, puedes generar en su cuenta de Flow clips con Veo 3.1 u Omni (texto a video, imagen a video, extender un clip) e imágenes con Nano Banana sin que tenga que copiar y pegar. Antes de cada video generado di el modelo, la duración y el formato, y pide su aprobación: los videos gastan créditos de Flow de su cuenta (las imágenes no). Para personajes, sube primero su ficha como referencia (o como Character de Flow) para que salga idéntico. Guarda lo generado en `img/` o `render/clips/` del proyecto y móntalo por capas en hyperframes. Si gflow no está, entrega el prompt para pegar en Flow a mano.
 - Logos, íconos e ilustraciones vectoriales nuevas con svg-animations; para animar un SVG que ya existe (tu logo, un ícono) usa svg-animation.
 - Extras opcionales (solo si están instalados y la persona usuaria los aprueba en el guion plano a plano): `anatomy` para una figura isométrica que explica cómo funciona algo por dentro (una máquina, un proceso, una automatización), y `3dviz-pro-max` cuando una escena necesita un objeto 3D protagonista. Antes, revisa si `hyperframes-registry` ya trae un bloque 3D que sirva. Ambos se montan dentro de hyperframes como clip que sigue el tiempo del video (o renderizados a video), nunca con movimiento que dependa del reloj o del mouse.
-- Música y efectos de sonido: `media-use` (hyperframes) para buscarlos, cortarlos y mezclarlos. La voz sigue la regla de 2.2b (provisional generada, final en bloques de texto para ElevenLabs).
+- Efectos de sonido (SFX): con el MCP de Woven SFX (skill `add-sfx`, sonidos CC0 de uso libre) busca con `sfx_search` palabras concretas ("whoosh rápido" -> `fast whoosh`, `pop`, `glitch`, `camera shutter`, `click`), baja el elegido con `sfx_pull` y cópialo a `audio/sfx/` del proyecto. Cada efecto va pegado a un movimiento de la coreografía (una entrada, un empujón, una transformación, un corte), nunca de relleno; pocos y bien colocados. No inventes ids de sonido.
+- Música, cortes y mezcla: `media-use` (hyperframes) para buscar música, cortar y mezclar la voz, la música y los SFX. La voz sigue la regla de 2.2b (provisional generada, final en bloques de texto para ElevenLabs).
 - Guarda todo en una carpeta del proyecto (img/, svg/, audio/) y lista qué falta.
 
 ### 2.2 Animación y montaje
@@ -173,12 +175,16 @@ Antes de entregar, pasa `review-animations`, revisa cuadros clave con `hyperfram
 | Herramienta | Úsala para | Aporta contra lo genérico |
 | --- | --- | --- |
 | claude-video-vision | Ver un video de referencia (archivo o link) | Entiende exactamente qué estilo quiere copiar o superar |
+| watch (`/watch`) | Transcripción con tiempos y cuadros clave de un video o link | Cita momentos exactos del ritmo y del gancho de la referencia |
+| video-analyzer (`/video`, MCP) | Transcripción, cuadros, texto en pantalla (OCR) y metadatos de YouTube, Instagram, TikTok o archivos | Lee los textos y subtítulos de la referencia sin adivinar |
 | last30days | Investigar una temática sin idea previa | Ángulos basados en lo que la gente dice hoy, no en clichés |
 | apify | Mostrar ejemplos reales parecidos (redes) | Compara con contenido que ya funciona |
 | hyperframes / hyperframes-cli | Composición HTML del video, vista previa, revisar cuadros y render MP4 (solo con aprobación) | Animación determinista y controlada cuadro a cuadro |
 | hyperframes-registry | Buscar un bloque hecho (transición, título, kinetic type, cámara, 3D) antes de construirlo a mano | Unos 450 bloques probados para adaptar en vez de improvisar |
 | reverse-any-video | Estudiar el montaje de un reel de referencia cuadro por cuadro | Solo análisis: nunca reconstruir ni publicar el video ajeno |
-| media-use | Música y efectos de sonido, cortes y mezcla | Sonido desde la primera versión, sin buscar a ciegas |
+| add-sfx (Woven SFX, MCP) | Buscar y bajar efectos de sonido CC0 (whoosh, pop, glitch, clic, impacto) | Cada movimiento con su sonido exacto, sin bancos genéricos ni licencias dudosas |
+| media-use | Música, cortes y mezcla de voz, música y SFX | Sonido desde la primera versión, sin buscar a ciegas |
+| gflow (Google Flow, extra opcional) | Generar clips con Veo 3.1 u Omni e imágenes con Nano Banana en la cuenta de Flow, con aprobación por cada video | Clips originales hechos a medida del guion, sin copiar y pegar prompts |
 | gsap-core / gsap-timeline / gsap-plugins / gsap-utils | Implementar el movimiento dentro de hyperframes (GSAP es su motor) | Las 5 instrucciones con la herramienta exacta: SplitText, MorphSVG, MotionPath, Flip, líneas de tiempo |
 | anatomy (extra opcional) | Figura isométrica que explica cómo funciona algo por dentro | Un objeto técnico creíble en vez de íconos genéricos |
 | 3dviz-pro-max (extra opcional) | Objeto 3D protagonista en una escena | 3D con criterio de forma, luz y cámara |
@@ -194,11 +200,12 @@ Antes de entregar, pasa `review-animations`, revisa cuadros clave con `hyperfram
 
 ## Notas del equipo
 
-- Este plugin trae creador-de-videos, catalogo-esteticas y el envoltorio de claude-banana. hyperframes, gsap-skills y 3dviz-pro-max llegan como plugins del mismo marketplace. Las demás skills (Emil, huashu-design, svg, motion-design, last30days, claude-video-vision, anatomy) y el repo de claude-banana (`~/.claude/plugins/claude-banana`) los instala `/videomaker:preparar` en `~/.claude/skills`.
+- Este plugin trae creador-de-videos, catalogo-esteticas y el envoltorio de claude-banana. hyperframes, gsap-skills y 3dviz-pro-max llegan como plugins del mismo marketplace, igual que watch, video (video-analyzer), woven-sfx y gflow (Google Flow), que `/videomaker:preparar` instala (gflow solo con `--flow`). Las demás skills (Emil, huashu-design, svg, motion-design, last30days, claude-video-vision, anatomy) y el repo de claude-banana (`~/.claude/plugins/claude-banana`) los instala `/videomaker:preparar` en `~/.claude/skills`.
 - Generar imágenes con claude-banana requiere facturación activa en Google AI Studio; sin eso, entrega el prompt para pegar en la gema de Gemini.
 - hyperframes llega como plugin (`hyperframes@videomaker`), no clonando el repo. Su telemetría queda apagada con `npx hyperframes telemetry disable`. Los extras opcionales se instalan con `/videomaker:preparar --con-extras` (anatomy) y `/plugin install 3dviz-pro-max@videomaker`.
 - No se usan Remotion ni otros motores de video: hyperframes es el único motor, para que no haya dudas sobre con qué construir. Si llega código de Remotion, se convierte con `remotion-to-hyperframes` (se instala aparte con `npx hyperframes skills update remotion-to-hyperframes`).
 - motion-design viene de LottieFiles/motion-design-skill (el repo kedhareswer/kedhar_brain no existe en GitHub).
+- Google Flow (gflow) usa la sesión de Google de la persona usuaria, no una clave: ella inicia sesión una vez con `gflow auth login --browser chrome` en su terminal. El plugin viene apagado; se activa con `/plugin enable gflow@videomaker` aceptando que puede gastar créditos de Veo.
 - Claves: GEMINI_API_KEY y APIFY_TOKEN viven en variables de entorno. Nunca las pidas ni las pegues en el chat.
 - Gemas de Gemini de la persona usuaria: una generadora de imágenes (Nano Banana Pro) y una generadora de personajes. Son suyas; si aún no las tiene, ver `LO-QUE-PONES-TU.md` del repo del plugin (github.com/JoseD100801/videomaker).
 - Proyectos nuevos: copia `proyectos/_plantilla` con el nombre del video y guarda ahí todo (img/, svg/, audio/, personajes/, referencias/, render/).
