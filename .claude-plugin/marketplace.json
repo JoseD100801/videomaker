@@ -135,6 +135,17 @@
       "description": "Extra opcional: conexión directa con Google Flow (Veo 3.1, Omni, Nano Banana, Imagen) usando tu propia cuenta. Necesita 'uv tool install gflow-cli' y 'gflow auth login'. Viene apagado porque los videos gastan créditos de Flow.",
       "license": "MIT",
       "homepage": "https://github.com/ffroliva/gflow-cli"
+    },
+    {
+      "name": "earshot",
+      "displayName": "earshot (sonidos con palabras)",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot"
+      },
+      "description": "Efectos de sonido pedidos con palabras (922 diseños, los realistas aprendidos de grabaciones de dominio público) y herramientas para escuchar, describir y medir audio. Necesita la herramienta: 'uv tool install \"earshot[mcp] @ git+https://github.com/Leonxlnx/earshot\"'.",
+      "license": "MIT",
+      "homepage": "https://github.com/Leonxlnx/earshot"
     }
   ]
 }

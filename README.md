@@ -21,7 +21,7 @@ Eso instala el plugin y, como dependencias, hyperframes y gsap-skills. Después,
 
 Instala las skills que no vienen como plugin (animación de Emil Kowalski, huashu-design, svg-animations, svg-animation, motion-design, last30days, claude-video-vision), clona claude-banana con su arreglo y crea la carpeta de trabajo `~/Desktop/makervideo` (o `~/Escritorio/makervideo`). Para otra carpeta: `/videomaker:preparar --carpeta ~/videos/makervideo`.
 
-`/videomaker:preparar` también instala del mismo marketplace los plugins de video y sonido: `watch` (ver videos con `/watch`), `video` (MCP Video Analyzer, `/video`) y `woven-sfx` (efectos de sonido CC0). Para saltarlos: `--sin-plugins`.
+`/videomaker:preparar` también instala del mismo marketplace los plugins de video y sonido: `watch` (ver videos con `/watch`), `video` (MCP Video Analyzer, `/video`) y `woven-sfx` (efectos de sonido CC0) y `earshot` (sonidos pedidos con palabras; instala también su herramienta con uv). Copia además la skill `real-sfx` a `~/.claude/skills`. Para saltar los plugins: `--sin-plugins`.
 
 Extras opcionales, solo si los vas a usar:
 
@@ -70,6 +70,10 @@ Este repo trae `.claude/settings.json`, que registra el marketplace y activa el 
 | `watch` (plugin) | `/watch`: cuadros con tiempo y transcripción de un video o link, para estudiar referencias |
 | `video` (plugin, MCP Video Analyzer) | `/video`: transcripción, cuadros clave, texto en pantalla (OCR) y metadatos de YouTube, Instagram, TikTok o archivos |
 | `woven-sfx` (plugin) | Efectos de sonido CC0 (whoosh, pop, glitch, clic) con la skill `add-sfx` y su MCP |
+| `earshot` (plugin) | Efectos de sonido pedidos con palabras y herramientas para escuchar y medir audio (MCP) |
+| `real-sfx` (skill, la instala `preparar`) | Diseño de sonido final sobre el render con sonidos grabados reales en el cuadro exacto |
+| `openverse` (skill) | Imágenes y audios de licencia abierta desde Openverse, con crédito anotado |
+| Recetas (`creador-de-videos/recetas/`) | Fórmulas de reels virales: subtítulos con rebote y motion pop-up con Flow |
 | `gflow` (plugin opcional) | Conexión directa con Google Flow: clips con Veo 3.1 u Omni e imágenes con Nano Banana en tu cuenta |
 | `/videomaker:preparar` | Instala o repara lo que vive fuera del plugin |
 | `/videomaker:nuevo-proyecto` | Crea la carpeta de un video desde la plantilla y arranca la fase 1 |

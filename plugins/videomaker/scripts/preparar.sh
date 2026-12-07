@@ -9,7 +9,7 @@
 #                   de la carpeta por uno corto que apunta al plugin
 #   --sin-mcp       no registra el MCP de Apify
 #   --flow          instala también gflow (conexión directa con Google Flow; viene apagado)
-#   --sin-plugins   no instala los plugins de video y sonido (watch, video, woven-sfx)
+#   --sin-plugins   no instala los plugins de video y sonido (watch, video, woven-sfx, earshot)
 # No borra nada: lo que ya existe se deja como está (salvo lo que --migrar mueve a respaldo).
 
 set -u
@@ -60,6 +60,16 @@ clonar() { # repo carpeta
 }
 clonar jordanrendric/claude-video-vision "$SKILLS/claude-video-vision"
 clonar mvanhorn/last30days-skill        "$SKILLS/last30days"
+# real-sfx vive en una carpeta de un repo con varias skills: se copia solo esa carpeta.
+# Va en ~/.claude/skills (no en el plugin) porque guarda ahí su config.json con tus bibliotecas de sonido.
+if [ -e "$SKILLS/real-sfx" ]; then salto "real-sfx ya existe"
+else
+  TMPCW="$(mktemp -d 2>/dev/null || echo /tmp/clipwing-$$)"
+  if git clone --depth 1 -q https://github.com/Clipwing/skills.git "$TMPCW/skills" 2>>"$LOG" && cp -R "$TMPCW/skills/skills/real-sfx" "$SKILLS/real-sfx"; then
+    ok "real-sfx (Clipwing/skills). Para activar sus 78 sonidos de interfaz CC0: cd \"$SKILLS/real-sfx\" && python scripts/setup.py init --uisfx --index"
+  else falla "No pude instalar real-sfx (Clipwing/skills)"; fi
+  rm -rf "$TMPCW" 2>/dev/null
+fi
 
 titulo "3. Skills que se instalan con 'npx skills'"
 instalar_skill() { # repo skill...
@@ -138,6 +148,11 @@ if [ $CON_PLUGINS -eq 1 ]; then
   instalar_plugin watch       # /watch: cuadros y transcripción de un video
   instalar_plugin video       # /video: MCP Video Analyzer (OCR, cuadros, metadatos)
   instalar_plugin woven-sfx   # efectos de sonido CC0 (skill add-sfx + MCP)
+  # earshot: el plugin arranca la herramienta 'earshot' del PATH, así que primero va la herramienta.
+  if command -v earshot >/dev/null 2>&1; then salto "herramienta earshot ya instalada"
+  elif command -v uv >/dev/null 2>&1 && uv tool install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot" >>"$LOG" 2>&1; then ok "herramienta earshot instalada (uv tool, unos 350 MB)"
+  else falla "No pude instalar la herramienta earshot: con uv, 'uv tool install \"earshot[mcp] @ git+https://github.com/Leonxlnx/earshot\"'"; fi
+  instalar_plugin earshot     # sonidos pedidos con palabras + escuchar y medir audio (MCP)
 else salto "plugins de video y sonido omitidos (--sin-plugins)"; fi
 if [ $CON_FLOW -eq 1 ]; then
   if command -v gflow >/dev/null 2>&1; then salto "gflow-cli ya instalado"
