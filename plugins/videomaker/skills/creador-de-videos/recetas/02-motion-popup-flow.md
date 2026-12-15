@@ -4,12 +4,12 @@ Fuente de la técnica: reel de @geroparrado ("Así se hacen estos motion graphic
 
 **Qué es:** una escena armada por capas (fondo, piso y objetos) generadas por separado, que se levanta como un libro pop-up mientras el texto grande vive dentro de la escena, con un movimiento algo entrecortado de película vieja.
 
-**Cuándo usarla:** explicar un lugar, un producto, un proceso o una idea con objetos (edificio, tienda, oficina, máquina). Ofrécela cuando el guion tiene algo "que mostrar" y hay acceso a Google Flow (plugin gflow) o a otra herramienta de imagen.
+**Cuándo usarla:** explicar un lugar, un producto, un proceso o una idea con objetos (edificio, tienda, oficina, máquina). Ofrécela cuando el guion tiene algo "que mostrar" y hay acceso a Google Flow.
 
 ## Los 3 pasos
 
 1. **Las imágenes, cada cosa por separado**
-   - Genera en Google Flow (gflow; o con Claude in Chrome dentro de Flow; o con la gema de Nano Banana Pro) tres tipos de imagen, **cada una sola**: el fondo, el piso y cada objeto que se quiere mostrar.
+   - Genera en Google Flow, desde su Chrome con Claude in Chrome, tres tipos de imagen, **cada una sola**: el fondo, el piso y cada objeto que se quiere mostrar.
    - Mismo estilo, luz y ángulo de cámara en todas (dilo igual en cada prompt). Objetos sobre fondo liso o transparente; el fondo sin objetos; el piso solo.
    - Así cada capa se mueve por su lado en hyperframes. Guarda en `img/fondo`, `img/piso` y `img/objetos`.
    - Las imágenes no gastan créditos de Flow; si se pide además un clip de video, pide aprobación antes.
