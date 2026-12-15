@@ -10,7 +10,7 @@
     {
       "name": "videomaker",
       "source": "./plugins/videomaker",
-      "description": "Sistema para crear videos y reels por fases (guion, gancho, estética, hyperframes parte por parte con vista previa web, MP4 solo con aprobación), catálogo de 108 estéticas y envoltorio de claude-banana.",
+      "description": "Sistema para crear videos y reels por fases (guion, gancho, estética, hyperframes parte por parte con vista previa web, MP4 solo con aprobación) y catálogo de 108 estéticas.",
       "category": "productivity",
       "dependencies": [
         "hyperframes",
